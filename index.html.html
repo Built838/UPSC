@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPSC CSE — The Complete File</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#12213b;
+    --navy-deep:#0b1626;
+    --paper:#f6f1e6;
+    --paper-white:#fbf8f1;
+    --brass:#b8862f;
+    --brass-light:#e0b563;
+    --seal:#8a3324;
+    --ink:#242017;
+    --ink-soft:#57503f;
+    --line:#d9cfb8;
+    --green:#3f6b4a;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--navy-deep);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{ font-family:'Source Serif 4', serif; font-weight:700; color:var(--navy); }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  a{ color:inherit; }
+
+  /* ---------- Shell layout ---------- */
+  .shell{
+    display:grid;
+    grid-template-columns:250px 1fr;
+    min-height:100vh;
+  }
+  @media (max-width:860px){
+    .shell{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- Sidebar: file tabs ---------- */
+  .sidebar{
+    background:var(--navy);
+    color:var(--paper);
+    padding:28px 0 28px 0;
+    position:sticky;
+    top:0;
+    height:100vh;
+    overflow-y:auto;
+    border-right:6px solid var(--brass);
+  }
+  @media (max-width:860px){
+    .sidebar{ position:relative; height:auto; border-right:none; border-bottom:6px solid var(--brass); }
+  }
+  .brand{
+    padding:0 24px 22px 24px;
+    border-bottom:1px solid rgba(246,241,230,0.15);
+    margin-bottom:8px;
+  }
+  .brand .stamp{
+    width:46px; height:46px;
+    border:2px solid var(--brass-light);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Source Serif 4', serif;
+    font-weight:700;
+    font-size:15px;
+    color:var(--brass-light);
+    margin-bottom:12px;
+  }
+  .brand h1{ color:var(--paper-white); font-size:20px; line-height:1.25; }
+  .brand p{ color:#a9b3c9; font-size:12px; margin-top:6px; letter-spacing:.04em; font-family:'IBM Plex Mono',monospace; }
+
+  nav.tabs{ display:flex; flex-direction:column; padding:10px 0; }
+  nav.tabs button{
+    all:unset;
+    cursor:pointer;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    padding:13px 24px;
+    font-size:14.5px;
+    color:#c4cbdb;
+    border-left:4px solid transparent;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  nav.tabs button .num{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--brass-light); }
+  nav.tabs button:hover{ background:rgba(246,241,230,0.06); color:var(--paper-white); }
+  nav.tabs button.active{
+    background:rgba(184,134,47,0.14);
+    border-left-color:var(--brass);
+    color:var(--paper-white);
+    font-weight:600;
+  }
+
+  .sidebar-foot{
+    margin-top:20px;
+    padding:16px 24px 0 24px;
+    border-top:1px solid rgba(246,241,230,0.15);
+    font-size:11.5px;
+    color:#8994ab;
+    line-height:1.6;
+  }
+
+  /* ---------- Main content ---------- */
+  main{
+    background:
+      radial-gradient(circle at top left, rgba(184,134,47,0.05), transparent 45%),
+      var(--paper);
+    padding:48px 56px 90px 56px;
+  }
+  @media (max-width:860px){ main{ padding:32px 20px 70px 20px; } }
+
+  .page{ display:none; max-width:880px; margin:0 auto; }
+  .page.active{ display:block; animation:fade .35s ease; }
+  @keyframes fade{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--seal);
+    margin-bottom:10px;
+  }
+  .page h2.title{ font-size:34px; margin-bottom:14px; }
+  .lede{ color:var(--ink-soft); font-size:16.5px; line-height:1.65; max-width:640px; margin-bottom:34px; }
+
+  section.block{ margin-bottom:44px; }
+  section.block h3{ font-size:21px; margin-bottom:12px; padding-bottom:8px; border-bottom:2px solid var(--line); }
+  section.block p{ color:var(--ink-soft); line-height:1.7; font-size:15px; margin-bottom:12px; }
+  section.block ul{ margin:10px 0 10px 20px; color:var(--ink-soft); line-height:1.75; font-size:15px; }
+  section.block li{ margin-bottom:6px; }
+  strong{ color:var(--ink); }
+
+  /* ---------- Home hero ---------- */
+  .stage-track{
+    display:flex;
+    gap:0;
+    margin:30px 0 10px 0;
+    border:1px solid var(--line);
+    background:var(--paper-white);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .stage{
+    flex:1;
+    padding:18px 16px;
+    border-right:1px solid var(--line);
+    position:relative;
+  }
+  .stage:last-child{ border-right:none; }
+  .stage .k{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--brass); letter-spacing:.08em; }
+  .stage h4{ font-size:17px; margin:6px 0 4px 0; }
+  .stage p{ font-size:13px; color:var(--ink-soft); }
+  @media (max-width:640px){ .stage-track{ flex-direction:column; } .stage{ border-right:none; border-bottom:1px solid var(--line);} }
+
+  .fact-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-top:24px;
+  }
+  @media (max-width:640px){ .fact-grid{ grid-template-columns:1fr 1fr; } }
+  .fact{
+    background:var(--paper-white);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:16px;
+  }
+  .fact .n{ font-family:'IBM Plex Mono',monospace; font-size:22px; color:var(--navy); font-weight:600;}
+  .fact .l{ font-size:12px; color:var(--ink-soft); margin-top:4px; }
+
+  /* ---------- Tables ---------- */
+  table{ width:100%; border-collapse:collapse; margin:14px 0 20px 0; background:var(--paper-white); border:1px solid var(--line); font-size:14px;}
+  th,td{ text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); }
+  th{ background:var(--navy); color:var(--paper-white); font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.03em; text-transform:uppercase; }
+  tr:last-child td{ border-bottom:none; }
+  td.num{ font-family:'IBM Plex Mono',monospace; }
+  .note{ font-size:12.5px; color:var(--ink-soft); font-style:italic; margin-top:-8px; margin-bottom:20px; }
+
+  /* ---------- Accordion (syllabus) ---------- */
+  details.acc{
+    background:var(--paper-white);
+    border:1px solid var(--line);
+    border-radius:8px;
+    margin-bottom:10px;
+    overflow:hidden;
+  }
+  details.acc > summary{
+    list-style:none;
+    cursor:pointer;
+    padding:14px 18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-weight:600;
+    font-size:15px;
+    color:var(--navy);
+  }
+  details.acc > summary::-webkit-details-marker{ display:none; }
+  details.acc > summary .marks{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--brass); font-weight:500; }
+  details.acc > summary::after{
+    content:'+';
+    font-family:'IBM Plex Mono',monospace;
+    font-size:18px;
+    color:var(--brass);
+    margin-left:10px;
+  }
+  details.acc[open] > summary::after{ content:'–'; }
+  details.acc .acc-body{ padding:0 18px 16px 18px; color:var(--ink-soft); font-size:14.5px; line-height:1.7; }
+  details.acc .acc-body ul{ margin-left:18px; }
+
+  /* ---------- Strategy timeline ---------- */
+  .timeline{ border-left:3px solid var(--brass); padding-left:22px; margin:20px 0; }
+  .t-item{ margin-bottom:26px; position:relative; }
+  .t-item::before{
+    content:'';
+    position:absolute;
+    left:-28.5px; top:4px;
+    width:12px; height:12px;
+    border-radius:50%;
+    background:var(--brass);
+    border:2px solid var(--paper);
+  }
+  .t-item h4{ font-size:16px; margin-bottom:4px; }
+  .t-item .when{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--seal); margin-bottom:6px; display:block; }
+  .t-item p{ color:var(--ink-soft); font-size:14.5px; line-height:1.65; }
+
+  .pill-row{ display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 24px 0; }
+  .pill{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    padding:6px 12px;
+    border:1px solid var(--brass);
+    color:var(--brass);
+    border-radius:999px;
+  }
+
+  /* ---------- Papers cards ---------- */
+  .card-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px; }
+  @media (max-width:640px){ .card-grid{ grid-template-columns:1fr; } }
+  .card{
+    background:var(--paper-white);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:18px;
+  }
+  .card h4{ font-size:16px; margin-bottom:6px; }
+  .card p{ color:var(--ink-soft); font-size:13.5px; line-height:1.6; margin-bottom:10px; }
+  .card a.btn{
+    display:inline-block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    color:var(--navy);
+    border-bottom:1px solid var(--brass);
+    padding-bottom:2px;
+    text-decoration:none;
+  }
+  .card a.btn:hover{ color:var(--seal); }
+
+  .callout{
+    background:var(--navy);
+    color:var(--paper-white);
+    border-radius:10px;
+    padding:22px 24px;
+    margin-top:10px;
+  }
+  .callout h4{ color:var(--brass-light); font-size:15px; margin-bottom:8px; font-family:'IBM Plex Mono',monospace; letter-spacing:.03em; }
+  .callout p{ color:#d7dbe6; font-size:14px; line-height:1.7; }
+  .callout a{ color:var(--brass-light); text-decoration:underline; }
+
+  footer.filefoot{
+    max-width:880px; margin:60px auto 0 auto;
+    border-top:1px solid var(--line);
+    padding-top:18px;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="stamp">CSE</div>
+      <h1>UPSC Civil Services<br>— The Complete File</h1>
+      <p>Exam Cycle: CSE 2026–27</p>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-page="home" class="active"><span class="num">00</span> Overview</button>
+      <button data-page="pattern"><span class="num">01</span> Exam Pattern</button>
+      <button data-page="prelims"><span class="num">02</span> Prelims Syllabus</button>
+      <button data-page="mains"><span class="num">03</span> Mains Syllabus</button>
+      <button data-page="strategy"><span class="num">04</span> Study Strategy</button>
+      <button data-page="cutoffs"><span class="num">05</span> Cut-off Trends</button>
+      <button data-page="papers"><span class="num">06</span> Previous Papers</button>
+    </nav>
+    <div class="sidebar-foot">
+      Conducted annually by the Union Public Service Commission for recruitment to IAS, IPS, IFS and Central Civil Services.<br><br>
+      Always cross-check dates, vacancies and rule changes against the official notification at upsc.gov.in.
+    </div>
+  </aside>
+
+  <main>
+
+    <!-- HOME -->
+    <div class="page active" id="home">
+      <div class="eyebrow">File No. CSE / Overview</div>
+      <h2 class="title">One exam, three stages, one seat in a thousand.</h2>
+      <p class="lede">The Civil Services Examination is UPSC's annual gateway into the IAS, IPS, IFS and other Group A/B services. It runs across a full year in three linked stages — each one testing something different, each one a filter for the next.</p>
+
+      <div class="stage-track">
+        <div class="stage">
+          <span class="k">STAGE I</span>
+          <h4>Preliminary</h4>
+          <p>Two objective papers. Pure screening — marks aren't carried forward. Roughly 12–15× the vacancies advance.</p>
+        </div>
+        <div class="stage">
+          <span class="k">STAGE II</span>
+          <h4>Main Examination</h4>
+          <p>Nine descriptive papers over 5–7 exam days. This is where your actual rank starts getting built.</p>
+        </div>
+        <div class="stage">
+          <span class="k">STAGE III</span>
+          <h4>Personality Test</h4>
+          <p>A 275-mark interview before a UPSC board. Final merit = Mains (1750) + Interview (275) = 2025.</p>
+        </div>
+      </div>
+
+      <div class="fact-grid">
+        <div class="fact"><div class="n">2025</div><div class="l">Marks the entire selection is out of</div></div>
+        <div class="fact"><div class="n">48</div><div class="l">Optional subjects to choose from for Mains</div></div>
+        <div class="fact"><div class="n">9</div><div class="l">Papers written across the Mains exam</div></div>
+        <div class="fact"><div class="n">32</div><div class="l">Minimum age of eligibility; upper limit 32 for General category</div></div>
+        <div class="fact"><div class="n">6</div><div class="l">Attempts allowed for General category candidates</div></div>
+        <div class="fact"><div class="n">1/3</div><div class="l">Marks deducted per wrong answer in Prelims</div></div>
+      </div>
+
+      <section class="block" style="margin-top:40px;">
+        <h3>How to use this file</h3>
+        <p>Move through the tabs on the left in order if you're new to the exam — Pattern, then Prelims syllabus, then Mains syllabus, then Strategy. If you already know the structure, jump straight to Cut-offs or Previous Papers.</p>
+      </section>
+    </div>
+
+    <!-- PATTERN -->
+    <div class="page" id="pattern">
+      <div class="eyebrow">File No. CSE / 01</div>
+      <h2 class="title">Exam Pattern</h2>
+      <p class="lede">Three stages, three different skills being tested: quick judgement under negative marking in Prelims, sustained written argument in Mains, and composure under questioning at the Interview.</p>
+
+      <section class="block">
+        <h3>Stage I — Preliminary Examination</h3>
+        <table>
+          <tr><th>Paper</th><th>Subject</th><th>Marks</th><th>Questions</th><th>Duration</th><th>Nature</th></tr>
+          <tr><td class="mono">Paper I</td><td>General Studies</td><td class="num">200</td><td class="num">100</td><td class="num">2 hrs</td><td>Counts for merit &amp; cut-off</td></tr>
+          <tr><td class="mono">Paper II</td><td>CSAT (Aptitude)</td><td class="num">200</td><td class="num">80</td><td class="num">2 hrs</td><td>Qualifying only — need 33%</td></tr>
+        </table>
+        <p>Only <strong>GS Paper I</strong> decides your Prelims rank and cut-off. CSAT just needs to be cleared at 33% (66/200); scoring higher gives no extra advantage. Both papers carry <strong>negative marking of 1/3rd</strong> mark for every wrong answer — unattempted questions lose nothing.</p>
+      </section>
+
+      <section class="block">
+        <h3>Stage II — Main Examination</h3>
+        <p>Nine conventional, descriptive-answer papers, spread over roughly a week. Two are qualifying-only; the rest build your merit score out of 1750.</p>
+        <table>
+          <tr><th>Paper</th><th>Subject</th><th>Marks</th><th>Counts toward merit?</th></tr>
+          <tr><td class="mono">Paper A</td><td>Compulsory Indian Language</td><td class="num">300</td><td>No — qualifying, 25% required</td></tr>
+          <tr><td class="mono">Paper B</td><td>English</td><td class="num">300</td><td>No — qualifying, 25% required</td></tr>
+          <tr><td class="mono">Paper I</td><td>Essay</td><td class="num">250</td><td>Yes</td></tr>
+          <tr><td class="mono">Paper II</td><td>General Studies I</td><td class="num">250</td><td>Yes</td></tr>
+          <tr><td class="mono">Paper III</td><td>General Studies II</td><td class="num">250</td><td>Yes</td></tr>
+          <tr><td class="mono">Paper IV</td><td>General Studies III</td><td class="num">250</td><td>Yes</td></tr>
+          <tr><td class="mono">Paper V</td><td>General Studies IV</td><td class="num">250</td><td>Yes</td></tr>
+          <tr><td class="mono">Paper VI</td><td>Optional Subject I</td><td class="num">250</td><td>Yes</td></tr>
+          <tr><td class="mono">Paper VII</td><td>Optional Subject II</td><td class="num">250</td><td>Yes</td></tr>
+        </table>
+        <p class="note">A candidate must also clear a minimum of 10% marks in each of the seven merit papers, in addition to the overall Mains cut-off.</p>
+      </section>
+
+      <section class="block">
+        <h3>Stage III — Personality Test (Interview)</h3>
+        <p>Worth <strong>275 marks</strong>, conducted before a UPSC board. It isn't a knowledge test in the exam-hall sense — it evaluates judgement, awareness of current affairs, and how you reason under a conversational format. Final rank is decided purely by <strong>Mains + Interview = 2025 marks</strong>; Prelims marks play no part in the final merit.</p>
+      </section>
+    </div>
+
+    <!-- PRELIMS SYLLABUS -->
+    <div class="page" id="prelims">
+      <div class="eyebrow">File No. CSE / 02</div>
+      <h2 class="title">Prelims Syllabus</h2>
+      <p class="lede">Broad, shallow, and current-affairs-heavy by design — Prelims rewards width of reading over depth.</p>
+
+      <section class="block">
+        <h3>Paper I — General Studies</h3>
+        <details class="acc" open>
+          <summary>Current Events <span class="marks">National &amp; international</span></summary>
+          <div class="acc-body">Major news of the preceding 12–18 months across politics, economy, science, environment, sports and international relations. Government schemes, committees, reports and summits are frequent sources of questions.</div>
+        </details>
+        <details class="acc">
+          <summary>History of India &amp; Indian National Movement <span class="marks">Ancient–Modern</span></summary>
+          <div class="acc-body">
+            <ul>
+              <li>Ancient and medieval India — culture, dynasties, art and architecture</li>
+              <li>Modern India — from the mid-18th century, colonial policies, socio-religious reform movements</li>
+              <li>The Freedom Struggle — key phases, leaders, and movements across regions</li>
+            </ul>
+          </div>
+        </details>
+        <details class="acc">
+          <summary>Geography <span class="marks">Physical, social, economic — India &amp; world</span></summary>
+          <div class="acc-body">Physical geography (climate, landforms, oceans), resource and agricultural geography, and human/economic geography of India and the world.</div>
+        </details>
+        <details class="acc">
+          <summary>Indian Polity &amp; Governance <span class="marks">Constitution to public policy</span></summary>
+          <div class="acc-body">
+            <ul>
+              <li>Constitutional framework — structure, amendments, key articles and schedules</li>
+              <li>Political system, Panchayati Raj, public policy, rights issues</li>
+              <li>Governance structures at Union, State and local levels</li>
+            </ul>
+          </div>
+        </details>
+        <details class="acc">
+          <summary>Economic &amp; Social Development <span class="marks">Growth, poverty, inclusion</span></summary>
+          <div class="acc-body">Sustainable development, poverty and inclusion, demographics, social sector initiatives, and the basics of the Indian economy and budgeting.</div>
+        </details>
+        <details class="acc">
+          <summary>Environment, Ecology, Biodiversity &amp; Climate Change <span class="marks">General awareness level</span></summary>
+          <div class="acc-body">No specialised background assumed — expect conceptual and current-affairs-linked questions on ecosystems, protected areas, species, and climate policy.</div>
+        </details>
+        <details class="acc">
+          <summary>General Science <span class="marks">Everyday-life science</span></summary>
+          <div class="acc-body">General scientific awareness rather than specialist technical knowledge — health, technology in the news, and basic scientific principles.</div>
+        </details>
+      </section>
+
+      <section class="block">
+        <h3>Paper II — CSAT</h3>
+        <p>Purely qualifying (33% / 66 marks needed) but still needs deliberate practice, especially for candidates from a non-quantitative background.</p>
+        <details class="acc">
+          <summary>Comprehension &amp; Communication</summary>
+          <div class="acc-body">Reading passages and interpersonal/communication-skill questions.</div>
+        </details>
+        <details class="acc">
+          <summary>Reasoning &amp; Analytical Ability</summary>
+          <div class="acc-body">Logical reasoning, analytical ability, decision-making and problem-solving questions.</div>
+        </details>
+        <details class="acc">
+          <summary>Basic Numeracy &amp; Data Interpretation</summary>
+          <div class="acc-body">Numbers, relationships and orders of magnitude at roughly Class X level, plus data interpretation from charts, graphs, tables and data-sufficiency questions.</div>
+        </details>
+      </section>
+    </div>
+
+    <!-- MAINS SYLLABUS -->
+    <div class="page" id="mains">
+      <div class="eyebrow">File No. CSE / 03</div>
+      <h2 class="title">Mains Syllabus</h2>
+      <p class="lede">Depth replaces breadth. Every GS paper has a distinct personality — Mains is really four different exams stitched together, plus an essay and your optional.</p>
+
+      <section class="block">
+        <h3>Essay — 250 marks</h3>
+        <p>Two essays (from two different sections of choice) testing structure, originality of argument, and command of language rather than factual recall alone.</p>
+      </section>
+
+      <section class="block">
+        <h3>General Studies Papers</h3>
+        <details class="acc" open>
+          <summary>GS Paper I <span class="marks">250 marks</span></summary>
+          <div class="acc-body">
+            <ul>
+              <li>Indian heritage and culture — art forms, literature, architecture</li>
+              <li>Modern Indian history from the mid-18th century, and the Freedom Struggle</li>
+              <li>Post-independence consolidation and reorganisation</li>
+              <li>World history from the 18th century — industrial revolution, world wars, decolonisation, political philosophies</li>
+              <li>Indian and world geography — physical, human and economic</li>
+              <li>Society — diversity, women's issues, poverty, urbanisation</li>
+            </ul>
+          </div>
+        </details>
+        <details class="acc">
+          <summary>GS Paper II <span class="marks">250 marks</span></summary>
+          <div class="acc-body">
+            <ul>
+              <li>Indian Constitution — historical background, features, amendments</li>
+              <li>Functions and responsibilities of the Union and States, federal issues</li>
+              <li>Government policies, statutory/regulatory bodies, welfare schemes</li>
+              <li>Social justice — health, education, human resources</li>
+              <li>International relations — India's neighbourhood, global groupings, diaspora</li>
+            </ul>
+          </div>
+        </details>
+        <details class="acc">
+          <summary>GS Paper III <span class="marks">250 marks</span></summary>
+          <div class="acc-body">
+            <ul>
+              <li>Indian economy — planning, resource mobilisation, growth, employment</li>
+              <li>Agriculture — cropping patterns, irrigation, storage, e-technology</li>
+              <li>Science and technology developments and applications</li>
+              <li>Environment, biodiversity and disaster management</li>
+              <li>Internal security and border management</li>
+            </ul>
+          </div>
+        </details>
+        <details class="acc">
+          <summary>GS Paper IV — Ethics, Integrity &amp; Aptitude <span class="marks">250 marks</span></summary>
+          <div class="acc-body">
+            <ul>
+              <li>Ethics and human interface, dimensions of ethics</li>
+              <li>Attitude, emotional intelligence, aptitude and foundational values for civil service</li>
+              <li>Probity in governance, and case studies applying these concepts to real administrative dilemmas</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section class="block">
+        <h3>Optional Subject — 500 marks (two papers)</h3>
+        <p>Candidates pick one subject from a list of <strong>48 optional subjects</strong> — 25 core disciplines (like Public Administration, Geography, Sociology, History, Political Science) and 23 literature options. Both optional papers count fully toward merit, so the choice of optional is one of the biggest strategic decisions in the whole exam.</p>
+      </section>
+
+      <section class="block">
+        <h3>Qualifying Language Papers — 300 + 300 marks</h3>
+        <p>Paper A (a compulsory Indian language from the Eighth Schedule) and Paper B (English) only need 25% (75/300) to qualify — marks here don't add to the final merit, but failing either disqualifies the candidate outright.</p>
+      </section>
+    </div>
+
+    <!-- STRATEGY -->
+    <div class="page" id="strategy">
+      <div class="eyebrow">File No. CSE / 04</div>
+      <h2 class="title">Study Strategy</h2>
+      <p class="lede">There's no single right way to prepare — but almost every successful attempt shares the same underlying rhythm: build a base, layer current affairs on top continuously, and shift from reading to writing well before Mains.</p>
+
+      <div class="pill-row">
+        <span class="pill">NCERTs first</span>
+        <span class="pill">Daily newspaper</span>
+        <span class="pill">Limited sources</span>
+        <span class="pill">Answer writing early</span>
+        <span class="pill">Revise, don't collect</span>
+      </div>
+
+      <div class="timeline">
+        <div class="t-item">
+          <span class="when">FOUNDATION — MONTHS 1 TO 4</span>
+          <h4>Build the base</h4>
+          <p>Work through NCERT textbooks (Class VI–XII) for History, Geography, Polity and Economy before touching advanced reference books — they build the conceptual scaffolding everything else hangs on. Start a daily newspaper habit now; it compounds.</p>
+        </div>
+        <div class="t-item">
+          <span class="when">CORE STUDY — MONTHS 4 TO 9</span>
+          <h4>Go subject by subject, then integrate</h4>
+          <p>Move to standard reference texts per subject, but keep notes short and revisable rather than exhaustive. Begin linking static topics to current affairs as you go — a polity chapter read alongside this month's news sticks far better than either read alone.</p>
+        </div>
+        <div class="t-item">
+          <span class="when">PRELIMS RUN-UP — LAST 2 TO 3 MONTHS</span>
+          <h4>Test-series and revision, not new material</h4>
+          <p>Shift almost entirely to solving previous years' papers and full-length mock tests under timed conditions. Track accuracy, not just scores — Prelims penalises guessing, so knowing when <em>not</em> to attempt a question is a skill in itself.</p>
+        </div>
+        <div class="t-item">
+          <span class="when">BETWEEN PRELIMS AND MAINS — ~10 TO 12 WEEKS</span>
+          <h4>Switch fully to writing</h4>
+          <p>This is the highest-leverage window in the whole cycle. Start daily answer writing immediately, cover your optional subject in depth, and consolidate a static + current-affairs "value addition" file for each GS paper. Read model answers critically, not for content alone but for structure and word economy.</p>
+        </div>
+        <div class="t-item">
+          <span class="when">POST-MAINS — WHILE RESULTS ARE AWAITED</span>
+          <h4>Prepare for the interview in parallel</h4>
+          <p>Revisit your Detailed Application Form (DAF) line by line — the board's questions usually start there. Do mock interviews, and stay current on the news of the weeks immediately before your board date.</p>
+        </div>
+      </div>
+
+      <section class="block">
+        <h3>A few habits that separate consistent performers</h3>
+        <ul>
+          <li><strong>Fewer sources, more revisions.</strong> Aspirants who over-collect material tend to under-revise it. Pick one standard source per subject and revise it four or five times over the year.</li>
+          <li><strong>Current affairs as a layer, not a subject.</strong> Treat daily news as something that attaches to static topics you already know, rather than a standalone pile to memorise.</li>
+          <li><strong>Write from month one of Mains prep.</strong> Reading feels like progress; writing is what actually gets scored. Even two answers a day builds real speed by exam time.</li>
+          <li><strong>Mock tests are diagnostic, not just practice.</strong> Review every wrong answer for the reasoning error behind it, not just the correct option.</li>
+        </ul>
+      </section>
+
+      <div class="callout">
+        <h4>A NOTE ON SOURCES</h4>
+        <p>This page gives you the structure and rhythm of preparation. For subject-specific book lists, current-affairs compilations and test series, treat coaching material as a supplement to — not a replacement for — NCERTs, the standard reference texts, and the daily newspaper.</p>
+      </div>
+    </div>
+
+    <!-- CUTOFFS -->
+    <div class="page" id="cutoffs">
+      <div class="eyebrow">File No. CSE / 05</div>
+      <h2 class="title">Previous Years' Cut-off Trends</h2>
+      <p class="lede">Cut-offs move with paper difficulty and the number of vacancies that year — they're a useful benchmark, never a fixed target. Prelims cut-offs below are GS Paper I only, out of 200. Mains cut-offs are out of 1750. Final cut-offs are out of 2025.</p>
+
+      <section class="block">
+        <h3>Prelims Cut-off (GS Paper I, out of 200)</h3>
+        <table>
+          <tr><th>Year</th><th>General</th><th>EWS</th><th>OBC</th><th>SC</th><th>ST</th></tr>
+          <tr><td class="mono">2025</td><td class="num">92.66</td><td class="num">89.34</td><td class="num">92.00</td><td class="num">84.00</td><td class="num">82.66</td></tr>
+          <tr><td class="mono">2024</td><td class="num">87.98</td><td class="num">85.92</td><td class="num">87.28</td><td class="num">79.03</td><td class="num">74.23</td></tr>
+          <tr><td class="mono">2023</td><td class="num">75.41</td><td class="num">68.02</td><td class="num">74.75</td><td class="num">59.25</td><td class="num">47.82</td></tr>
+        </table>
+        <p class="note">2023's cut-off was an unusually sharp dip, widely attributed to a tougher-than-usual GS paper. Don't anchor your target score to a single year — look at the range.</p>
+      </section>
+
+      <section class="block">
+        <h3>Mains Cut-off (out of 1750)</h3>
+        <table>
+          <tr><th>Year</th><th>General</th><th>EWS</th><th>OBC</th><th>SC</th><th>ST</th></tr>
+          <tr><td class="mono">2025</td><td class="num">739</td><td class="num">706</td><td class="num">717</td><td class="num">700</td><td class="num">694</td></tr>
+          <tr><td class="mono">2024</td><td class="num">741</td><td class="num">706</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+        </table>
+      </section>
+
+      <section class="block">
+        <h3>Final Cut-off (out of 2025 — Mains + Interview)</h3>
+        <table>
+          <tr><th>Year</th><th>General</th><th>EWS</th><th>OBC</th></tr>
+          <tr><td class="mono">2025</td><td class="num">963</td><td class="num">926</td><td class="num">931</td></tr>
+        </table>
+        <p class="note">Figures compiled from UPSC's official cut-off notifications and cross-checked against multiple exam-prep sources. Always confirm final numbers against the official PDF released on upsc.gov.in alongside each year's result.</p>
+      </section>
+    </div>
+
+    <!-- PAPERS -->
+    <div class="page" id="papers">
+      <div class="eyebrow">File No. CSE / 06</div>
+      <h2 class="title">Previous Year Papers</h2>
+      <p class="lede">Nothing calibrates your preparation faster than sitting with an actual UPSC paper under timed conditions. Go to the source for authenticity — official PDFs carry no transcription errors.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <h4>Official UPSC Archive</h4>
+          <p>Every Prelims and Mains question paper UPSC has released, organised by year and examination, direct from the Commission.</p>
+          <a class="btn" href="https://www.upsc.gov.in/examinations/previous-question-papers" target="_blank" rel="noopener">upsc.gov.in → Previous Question Papers ↗</a>
+        </div>
+        <div class="card">
+          <h4>How to use them well</h4>
+          <p>Attempt each Prelims paper strictly timed and negatively marked before checking answers — the scoring pressure is half of what the paper is actually testing.</p>
+        </div>
+        <div class="card">
+          <h4>What to track across years</h4>
+          <p>Note which topics repeat, how CSAT difficulty has shifted, and how GS Mains questions increasingly ask for an opinion or analysis rather than a plain fact.</p>
+        </div>
+        <div class="card">
+          <h4>For optional-subject papers</h4>
+          <p>The official archive carries optional subject papers too — filter by your chosen subject and year once you've picked your optional.</p>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:26px;">
+        <h4>REMINDER</h4>
+        <p>UPSC releases the year's Prelims paper and official answer key only after that year's selection process. For the most recent cycle, cross-check any "unofficial" answer key against the official one once it's out.</p>
+      </div>
+    </div>
+
+    <footer class="filefoot">
+      Compiled for general guidance. Exam pattern, syllabus and eligibility rules can change — always verify against the current year's official notification at <a href="https://www.upsc.gov.in" target="_blank" rel="noopener">upsc.gov.in</a> before finalising your preparation plan.
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  const buttons = document.querySelectorAll('nav.tabs button');
+  const pages = document.querySelectorAll('.page');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      pages.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.page).classList.add('active');
+      document.querySelector('main').scrollTo(0,0);
+      window.scrollTo(0,0);
+    });
+  });
+</script>
+
+</body>
+</html>
